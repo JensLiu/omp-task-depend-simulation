@@ -4,7 +4,7 @@
 #include "kmp-deps.h"
 #include <assert.h>
 #include <cstdlib>
-#include <stdio.h>
+// #include <stdio.h>
 
 template<bool filter>
 kmp_int32 __kmp_process_deps(kmp_depnode_t *node, kmp_dephash **hash, bool dep_barrier,
@@ -86,6 +86,7 @@ bool __kmp_check_deps(kmp_depnode_t *node, kmp_task_t *task,
     // used to pack all npredecessors additions into a single atomic operation at
     // the end
     int npredecessors;
+    printf("Processing deps for task: %s\n", task->task_name.c_str());
 
     if (!dep_all) {
         // regular dependences
@@ -124,6 +125,7 @@ template<bool filter>
 kmp_int32 __kmp_process_deps(kmp_depnode_t *node, kmp_dephash **hash, bool dep_barrier,
                              kmp_int32 ndeps, kmp_depend_info_t *dep_list) {
     kmp_int32 npredecessors = 0;
+
     for (kmp_int32 i = 0; i < ndeps; i++) {
         const kmp_depend_info_t *dep = &dep_list[i];
 

@@ -1,9 +1,6 @@
-#include <format>
-
 #include "kmp-deps.h"
 #include <iostream>
 #include <set>
-#include <unordered_set>
 #include <vector>
 
 class TaskDependencySimulator {
@@ -73,7 +70,6 @@ public:
       __kmp_init_node(node, false);
       __kmp_check_deps(node, &task, &hash, NO_DEP_BARRIER, deps.size(), deps.data(), 0,
                        nullptr);
-      // TODO: release hash
     }
   }
 
@@ -81,6 +77,7 @@ public:
     for (kmp_depnode_t *node : depnodes) {
       free(node);
     }
+    // TODO: release hash
   }
 
   TaskDependencySimulator() {
@@ -156,7 +153,7 @@ public:
 
 
 
-// simulation code
+// ------------------------------------------ simulation code ----------------------------------------------------------
 #define lowerb(id, p, n)  ( id * (n/p) + (id < (n%p) ? id : n%p) )
 #define numElem(id, p, n) ( (n/p) + (id < (n%p)) )
 #define upperb(id, p, n)  ( lowerb(id, p, n) + numElem(id, p, n) - 1 )
@@ -165,6 +162,7 @@ int u[1024];
 
 void simulate_gauss_seidel_with_block_indices(TaskDependencySimulator &simulator,
   const int nblocksi, const int nblocksj) {
+
   for (int blocki=0; blocki<nblocksi; ++blocki) {
     for (int blockj=0; blockj<nblocksj; ++blockj) {
 // #pragma omp task \
